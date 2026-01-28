@@ -1,0 +1,485 @@
+/* Add these animations to your Home.css file */
+
+/* Fade-in animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Slide-in animation */
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Apply animations to hero content */
+.hero-content h1 {
+  animation: fadeIn 1.5s ease-out forwards;
+}
+
+.hero-content p {
+  animation: fadeIn 2s ease-out forwards;
+}
+
+/* Apply animations to section headings and paragraphs */
+.location-section h2,
+.instructors-section h2,
+.pricing-section h2 {
+  animation: slideInLeft 1s ease-out forwards;
+}
+
+.location-section p,
+.instructors-section p,
+.pricing-section p {
+  animation: slideInRight 1s ease-out forwards;
+}
+
+/* Add delays for staggered animations */
+.hero-content h1 {
+  animation: fadeIn 1.5s ease-out 0.5s forwards; /* 0.5s delay */
+}
+.hero-content h6{
+  animation: fadeIn 1.5s ease-out 0s forwards; /* 1s delay */
+}
+.hero-content p {
+  animation: fadeIn 1.5s ease-out 0.75s forwards; /* 1s delay */
+}
+
+.location-section h2 {
+  animation: slideInLeft 1s ease-out 0.5s forwards;
+}
+
+.location-section p {
+  animation: slideInRight 1s ease-out 1s forwards;
+}
+
+.instructors-section h2 {
+  animation: slideInLeft 1s ease-out 0.5s forwards;
+}
+
+.instructors-section p {
+  animation: slideInRight 1s ease-out 1s forwards;
+}
+
+.pricing-section h2 {
+  animation: slideInLeft 1s ease-out 0.5s forwards;
+}
+
+.pricing-section p {
+  animation: slideInRight 1s ease-out 1s forwards;
+}
+.cta-button {
+  animation: fadeIn 1.75s ease-out 1.5s forwards; /* 1s delay */
+}
+
+/* Add initial opacity to elements */
+.hero-content h1,
+.hero-content p,
+.hero-content h6,
+.location-section h2,
+.location-section p,
+.instructors-section h2,
+.instructors-section p,
+.pricing-section h2,
+.pricing-section p,
+.cta-button  {
+  opacity: 0;
+}
+/* Hero Section */
+
+
+/* Hero Section with Video */
+.hero-section {
+  position: relative;
+  width: 100%;
+  height: 80vh; /* Full viewport height */
+  overflow: hidden;
+}
+
+.hero-video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 1;
+}
+
+.hero-content {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  color: white;
+  z-index: 2;
+  width: 100%;
+  padding: 0 20px;
+}
+
+/* Add overlay if needed for better text readability */
+.hero-section::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.3); /* Adjust opacity as needed */
+  z-index: 1;
+}
+.hero-content h1 {
+  font-size: 3.5rem;
+  margin-bottom: 2rem;
+}
+.hero-content h6 {
+  color: var(--primary-color);
+}
+.logo-fontstyle{
+  font-family: Playfair Display, "Times New Roman", serif;
+}
+
+.cta-button {
+  padding: 0.6rem 1.1rem;
+  font-size: 1rem;
+  color: white;
+  background-color: var(--primary-color);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.cta-button:hover {
+  background-color: white;
+  color:  var(--primary-color);
+}
+
+/* Instructors Section */
+.instructors-section {
+  padding: 3rem 10%;
+  text-align: center;
+  background-color: #f8f8f8;
+  z-index: 10;
+
+}
+
+.instructors-section h2 {
+  font-size: 2.5rem;
+  margin-bottom: 2rem;
+  color: black;
+  z-index: 10;
+}
+
+.instructors-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 2rem;
+  padding: 0 0rem;
+  z-index: 10;
+}
+.wavy-container {
+  position: relative;
+  top: -140px;
+z-index: 1;
+  width: 100%;
+  height: 200px;
+  margin: 0;
+  padding: 0;
+}
+.instructor-card {
+  background-color: white;
+  color: #000000;
+  border-radius: 10px;
+  border: 1px solid #000000;
+  overflow: hidden;
+  transition: transform 0.3s ease;
+  z-index: 10;
+}
+
+
+.instructor-card img {
+  width: 100%;
+  height: 420px;
+  object-fit: cover;
+  object-position: top;
+}
+
+.instructor-card h3 {
+  font-size: 1.2rem;
+  margin: 1rem 0;
+  z-index: 10;
+}
+
+/* Pricing Section */
+.pricing-section {
+  padding: 3rem 10%;
+  text-align: center;
+  background-color: black;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.pricing-section h2 {
+  font-size: 2.5rem;
+  margin-bottom: 2rem;
+}
+
+.pricing-content {
+  background-color: #ffffff;
+  width: 100%;
+  border-radius: 10px 30px 10px 10px;
+  padding: 4rem 0rem;
+  color: #000000;
+  margin-bottom: 2rem;
+}
+.pricing-content h1 {
+  font-size: 2rem;
+ }
+ .pricing-content h3 {
+  font-size: 4rem;
+
+ }
+.pricing-flex{
+  display: flex;
+  gap: 6px;
+  width: 100%;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Classes Section Styling */
+.classes-section {
+  padding: 3rem 10%;
+  text-align: center;
+  background-color: #f8f8f8;
+}
+
+.classes-section h2 {
+  font-size: 2.5rem;
+  margin-bottom: 2rem;
+  color: #000;
+}
+
+.class-cards {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.classes-section .cta-button {
+  margin-top: 2.5rem;
+  display: inline-block;
+}
+
+.class-card {
+  background-color: white;
+  border-radius: 10px;
+  padding: 2rem;
+  width: 280px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease;
+}
+
+.class-card:hover {
+  transform: translateY(-5px);
+}
+
+.class-card h3 {
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+  color: #000;
+}
+
+.class-time {
+  font-size: 1.2rem;
+  color: #000000;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.class-level {
+  font-size: 1rem;
+  color: #666;
+  font-style: italic;
+}
+
+/* Location Section */
+.location-section {
+  padding: 3rem 10%;
+  text-align: center;
+  background-color: black
+}
+
+.location-section h2 {
+  font-size: 2.5rem;
+  margin-bottom: 2rem;
+}
+
+.location-content {
+  font-size: 1.5rem;
+  color: #ffffff;
+  align-items: center;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+}
+.location-content a{
+  color: white;
+}
+
+.map-container {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: auto;
+  margin-top: 2rem;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+@media (max-width: 768px) {
+  .classes-section {
+    padding: 3rem 5%;
+  }
+  
+  .class-cards {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .class-card {
+    width: 100%;
+    max-width: 300px;
+  }
+.hero-section {
+  position: relative;
+  width: 100%;
+  height: 60vh;
+  overflow: hidden;
+}
+
+.hero-slide {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.hero-slide img {
+  width: 100%;
+  height: 100vh;
+  object-fit: cover;
+}
+
+.hero-content {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  color: white;
+  z-index: 2;
+  width: 100%;
+  padding-left: 8px;
+  padding-right: 8px;
+}
+
+ /* Instructors Section - Mobile Slideshow */
+
+  .instructors-section .slick-slide {
+    padding: 0 10px; /* Add spacing between slides */
+    z-index: 10;
+  }
+
+  .instructor-card {
+    margin: 0 auto; /* Center the card */
+    max-width: 80%; /* Limit card width */
+    z-index: 10;
+  }
+  .slick-prev:before, .slick-next:before {
+    color: #000000;
+  }
+  .wavy-container {
+    position: relative;
+    top: -10px;
+  z-index: 1;
+    width: 100%;
+    height: 80px;
+    margin: 0;
+    padding: 0;
+  }
+  .instructor-card img {
+    height: 300px; /* Adjust image height for mobile */
+  }
+  .hero-content h1 {
+    font-size: 2rem;
+    margin-bottom: 2rem;
+  }
+  
+  .instructors-section h2 {
+    font-size: 2rem;
+    margin-bottom: 2rem;
+  }
+  .location-section h2 {
+    font-size: 2rem;
+    margin-bottom: 2rem;
+  }
+  
+/* Pricing Section */
+.pricing-section {
+  padding: 3rem 5%;
+  text-align: center;
+  background-color: black;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.pricing-section h2 {
+  font-size: 2rem;
+  margin-bottom: 2rem;
+}
+
+.pricing-content {
+  background-color: #ffffff;
+  width: 100%;
+  border-radius: 10px 30px 10px 10px;
+  padding: 4rem 2rem;
+  font-size: 1rem;
+  color: #000000;
+  margin-bottom: 2rem;
+}
+.pricing-content h1 {
+ font-size: 1rem;
+ color: var(--primary-color);
+}
+}

@@ -1,0 +1,79 @@
+/* Center the entire page content */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.signup-form-component {
+  opacity: 0;
+}
+.signup-form-component{
+  animation: fadeIn 1.5s ease-out forwards;
+}
+
+.signup-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: calc(100vh - 120px); /* Adjust based on header/footer height */
+  padding: 8rem 1rem;
+  text-align: center;
+  background-color: black; /* Light background color */
+  position: relative; /* For positioning the back button */
+}
+
+/* Style the "Tilbage til forsiden" button */
+.back-to-home-button {
+  position: absolute;
+  top: 1rem;
+  left: 10%;
+  padding: 0.5rem 1rem;
+  font-size: 1rem;
+  color: white;
+  background-color: transparent; /* Use your primary color */
+  border: none;
+  border-radius: 5px;
+  text-decoration: none;
+  transition: background-color 0.3s ease;
+}
+
+.back-to-home-button:hover {/* Use your button hover color */
+  color: var(--primary-color);
+}
+
+/* Style the heading */
+.signup-page h1 {
+  font-size: 2.5rem;
+  color: #ffffff;
+  margin-bottom: 2rem;
+}
+
+/* Center the form and add some spacing */
+/* Responsive design for smaller screens */
+@media (max-width: 768px) {
+  .signup-page {
+    padding: 4rem 1rem;
+  }
+  
+  .signup-page h1 {
+    font-size: 1rem;
+    margin-bottom: 2rem;
+  }
+
+  .signup-page .signup-form {
+    padding: 0rem;
+  }
+
+  /* Adjust button position for smaller screens */
+  .back-to-home-button {
+    top: 0.5rem;
+    left: 0.5rem;
+    font-size: 0.9rem;
+    padding: 0.4rem 0.8rem;
+  }
+}

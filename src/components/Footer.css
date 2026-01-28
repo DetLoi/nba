@@ -1,0 +1,100 @@
+/* Footer.css */
+.footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 2rem 10%;
+  background-color: black;
+  color: var(--text-color);
+}
+
+/* Logo styling */
+.footer-logo {
+  margin-bottom: 2rem;
+  text-align: right; /* Aligns content to the right */
+}
+
+.footer-logo img {
+  max-width: 200px;
+  height: auto;
+  display: inline-block; /* Needed for text-align to work */
+}
+/* Footer columns */
+.footer-columns {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2rem; /* Space between columns */
+  width: 100%; /* Limit width for better readability */
+}
+
+.footer-column {
+  flex: 1;
+  min-width: 200px; /* Minimum width for each column */
+  max-width: 500px; /* Maximum width for each column */
+  text-align: left; /* Align text to the left within columns */
+}
+
+.footer-column h3 {
+  margin-bottom: 1rem;
+  font-size: 1.2rem;
+  color: var(--primary-color);
+}
+
+.footer-column p {
+  margin: 0.5rem 0;
+  line-height: 1.5;
+}
+
+/* Instagram icon styling */
+.footer-column a[aria-label="Instagram"] {
+  display: inline-block;
+  margin-top: 1rem;
+  color: var(--text-color);
+  transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.footer-column a[aria-label="Instagram"]:hover {
+  transform: scale(1.1);
+  color: var(--primary-color);
+}
+
+/* Footer bottom text */
+.footer-bottom {
+  width: 100%;
+  justify-content: center;
+  text-align: center;
+  margin-top: 2rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1); /* Optional: Add a separator line */
+}
+.footer-bottom p{
+  font-size: 12px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .footer-columns {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  .footer-logo {
+    margin-bottom: 2rem;
+    text-align: center; /* Aligns content to the right */
+  }
+  
+  .footer-logo img {
+    width: 100%;
+    height: auto;
+    display: inline-block; /* Needed for text-align to work */
+  }
+  .footer-column {
+    text-align: center; /* Center text on mobile */
+  }
+
+  .footer-logo img {
+    max-width: 120px; /* Smaller logo on mobile */
+  }
+}
